@@ -1,0 +1,25 @@
+[Unit]
+Description=NXBridge HTTPS ingress on TCP 9444
+Wants=nxbridge.service
+After=network.target nxbridge.service
+
+[Service]
+DynamicUser=yes
+RuntimeDirectory=nxbridge-tls
+LoadCredential=privkey.pem:/etc/nxbridge/privkey.pem
+LoadCredential=server.pem:/etc/nxbridge/server.pem
+ExecStartPre=/opt/nxbridge/distribution/usr/sbin/nginx -t -e stderr -p /run/nxbridge-tls -c /opt/nxbridge/nginx.conf
+ExecStart=/opt/nxbridge/distribution/usr/sbin/nginx -e stderr -p /run/nxbridge-tls -c /opt/nxbridge/nginx.conf
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+RestrictAddressFamilies=AF_INET AF_UNIX
+MemoryMax=96M
+TasksMax=16
+
+[Install]
+WantedBy=multi-user.target

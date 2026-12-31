@@ -1,0 +1,23 @@
+[Unit]
+Description=NXBridge probe relay
+After=network.target
+
+[Service]
+DynamicUser=yes
+LoadCredential=relay.json:/etc/nxbridge/relay.json
+ExecStart=/usr/bin/python3 -I -B /opt/nxbridge/nx.py serve --config %d/relay.json --port 18731
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+RestrictAddressFamilies=AF_INET AF_UNIX
+IPAddressDeny=any
+IPAddressAllow=localhost
+MemoryMax=96M
+TasksMax=64
+
+[Install]
+WantedBy=multi-user.target

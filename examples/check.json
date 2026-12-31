@@ -1,0 +1,32 @@
+{
+  "references": {
+    "three": "regression/001.jpg",
+    "four": "regression/002.jpg"
+  },
+  "region": "512,208,384,16",
+  "threshold": 0.9,
+  "steps": [
+    {
+      "expect": "three",
+      "wait_ms": 800
+    },
+    {
+      "buttons": [
+        "RIGHT"
+      ],
+      "ms": 80,
+      "settle": 80,
+      "expect": "four",
+      "wait_ms": 800
+    },
+    {
+      "buttons": [
+        "LEFT"
+      ],
+      "ms": 80,
+      "settle": 80,
+      "expect": "three",
+      "wait_ms": 800
+    }
+  ]
+}
